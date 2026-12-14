@@ -1,0 +1,12 @@
+List<String> result = numbers.stream()
+        .map(String::valueOf)
+        .filter(s -> s.indexOf("1") == 0)
+        .collect(Collectors.toList());
+
+
+or
+BEST:
+List<String> result = numbers.stream()
+        .map(String::valueOf)
+        .filter(s -> s.charAt(0) == '1')   // char literal, so single quotes
+        .collect(Collectors.toList());
