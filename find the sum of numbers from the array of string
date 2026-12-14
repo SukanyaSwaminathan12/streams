@@ -1,0 +1,13 @@
+List<String> list = Arrays.asList("abc-14", "cd-82", "efgh-9", "eg-", "abc-15");
+
+
+int sum = list.stream()
+        .map(s -> s.chars()
+                .filter(Character::isDigit)                     // keep digit chars only
+                .mapToObj(c -> String.valueOf((char) c))        // code 49 -> "1"
+                .collect(Collectors.joining()))                 // "1","4" -> "14"
+        .filter(num -> !num.isEmpty())                          // skip "eg-"
+        .mapToInt(Integer::parseInt)                            // "14" -> 14
+        .sum();
+
+System.out.println(sum); // 120
